@@ -40,13 +40,17 @@ optimal portfolio size. See the strategy note at the top of the trading log.
 
 ## Backtest Results
 
-**Live configuration** (top 6, sector-capped, monthly), September 2026 run:
+**Live configuration** (top 6, sector-capped, stops checked on daily closes), Sep 2023 to Jul 2026:
 
-| Metric | With vol-scaled stop | Without stop |
+| Metric | Vol-scaled stop (live rule) | Fixed 10% stop |
 |---|---|---|
-| Annualised Sharpe | 1.99 | 1.79 |
-| Max drawdown | -17.24% | -19.50% |
-| Hit rate (top vs bottom) | 66.67% | 66.67% |
+| Annualised Sharpe | 1.74 | 1.41 |
+| Max drawdown (month-end) | -26.6% | -35.5% |
+| Whipsaws | 0 | 19 |
+
+Holding with no stop scored higher in-sample, but this window has no momentum
+crash, so the stop is kept as crash insurance. The stop rule was chosen before
+testing and has not been re-tuned to this sample.
 
 **Original research version** (top 25, equal weight, no sector cap):
 
