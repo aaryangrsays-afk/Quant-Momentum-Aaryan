@@ -1,1 +1,19 @@
+# OS / editor
 .DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Generated outputs
+*.csv
+*.png
+!data/.gitkeep

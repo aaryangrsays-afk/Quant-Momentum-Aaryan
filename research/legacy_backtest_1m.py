@@ -1,3 +1,14 @@
+"""
+legacy_backtest_1m.py  -  ORIGINAL research backtest, kept for reference only
+============================================================================
+This is the first S&P 500 version of the strategy. It ranks stocks on their
+most recent 1-month return and holds the top 25 equal-weighted, with no
+sector cap and no stops.
+
+The 1-month signal was later identified as a mistake: the standard momentum
+signal is 12-1 month (skip the latest month). The live rules live in
+src/quant_momentum.py. See "Key Findings" in the README.
+"""
 import yfinance as yf
 import pandas as pd
 import numpy as np
