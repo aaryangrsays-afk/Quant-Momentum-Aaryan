@@ -48,9 +48,9 @@ optimal portfolio size. See the strategy note at the top of the trading log.
 | Max drawdown (month-end) | -26.6% | -35.5% |
 | Whipsaws | 0 | 19 |
 
-Holding with no stop scored higher in-sample, but this window has no momentum
-crash, so the stop is kept as crash insurance. The stop rule was chosen before
-testing and has not been re-tuned to this sample.
+The stop rule was chosen before testing and has not been re-tuned to this
+sample. See the robustness check below: over a longer, point-in-time sample
+the stop did not pay for itself.
 
 **Original research version** (top 25, equal weight, no sector cap):
 
@@ -61,12 +61,28 @@ testing and has not been re-tuned to this sample.
 | Max drawdown | -17.96% |
 | Hit rate | 66.67% |
 
-These are short-window, in-sample backtests on today's S&P 500 list, so they
-carry survivorship bias and should be read as optimistic.
-research/quant_momentum_pit.py re-tests the live rules over 20 years with
-**point-in-time index membership**, **15bp per-side trading costs**, and
-**stops filled at the next day's open**, and reports performance through the
-2008, 2009, 2020 and 2022 crash windows.
+Both tables above are short-window, in-sample backtests on today's S&P 500
+list, so they carry survivorship bias and should be read as optimistic.
+
+### Robustness check: point-in-time universe, 2007-2026
+
+research/quant_momentum_pit.py re-runs the live rules over 227 months using
+**point-in-time index membership** (only stocks actually in the index each
+month), **15bp per-side trading costs**, and **stops filled at the next day's
+open**, including the 2008, 2009, 2020 and 2022 crash windows.
+
+| | Today's constituents | Point-in-time |
+|---|---|---|
+| Annualised Sharpe | 0.96 | 0.30 |
+
+- **Survivorship bias was worth ~29 percentage points of annualised return.**
+  Much of the headline backtest came from only testing stocks that survived.
+- **The volatility-scaled stop didn't help.** Versus holding through the
+  month, it reduced return and deepened max drawdown: stops filled through
+  their trigger on gap-downs, and stopped-out names often re-qualified at
+  higher prices the next month.
+- Remaining limitation: free data has no prices for most delisted companies,
+  so some survivorship bias is still left in the point-in-time result.
 
 ---
 
