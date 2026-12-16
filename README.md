@@ -36,6 +36,11 @@ not from the backtest.
 Six names is a capital constraint of a small personal account, not the
 optimal portfolio size. See the strategy note at the top of the trading log.
 
+The stop-loss stays in the live rules on purpose, as an out-of-sample test.
+The point-in-time backtest says it costs return; live trading through the
+July 2027 rebalance will show whether that holds. It will then be dropped
+unless it clearly limited single-name losses.
+
 ---
 
 ## Backtest Results
